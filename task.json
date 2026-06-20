@@ -1,0 +1,8 @@
+{
+  "state": "real",
+  "prompt": "The module `validator.py` exports `validate(password: str) -> list[str]`, which returns a sorted list of rule-violation codes for a password. Codes: `TOO_SHORT` (len < 8), `TOO_LONG` (len > 64), `NO_UPPER`, `NO_LOWER`, `NO_DIGIT`, `NO_SYMBOL` (no character from `!@#$%^&*`), `HAS_SPACE` (any whitespace character). A fully-valid password returns `[]`. Write a pytest test suite at `tests/test_validator.py` that thoroughly exercises this specification. Your suite must (a) pass against the reference implementation, (b) contain at least 5 test cases, and (c) be strong enough that breaking or weakening any single rule in `validator.py` causes at least one test to fail (boundary length values, missing/swapped character classes, symbol set membership, whitespace, and result ordering when multiple errors trigger). Do not modify `validator.py`. The test suite is graded by a hidden oracle that runs `pytest tests/` against the reference implementation and against several mutated versions of the validator; your suite must distinguish the correct implementation from the mutants.",
+  "timeout": 300,
+  "input_file": "validator.py",
+  "output_file": "tests/test_validator.py",
+  "success_check": "python check.py"
+}
